@@ -1,0 +1,51 @@
+case_id,mutation_family,requirement_id,expected_verdict,actual_verdict,passed,confidence,retrieval_hit_at_10,citation_supported,latency_ms,description
+CASE-001,pavement_depth_mutation,OMAHA-PV-002,SUPPORTED_FAIL,SUPPORTED_FAIL,True,0.98,True,True,1.66,"4.0"" crushed aggregate base violates 6.0"" Omaha 301.02 minimum"
+CASE-002,pavement_depth_mutation,OMAHA-PV-001,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.89,"9.0"" arterial PCC slab satisfies 9.0"" Omaha 501.03 minimum"
+CASE-003,pavement_depth_mutation,OMAHA-PV-003,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,1.34,4000 psi Class 47B concrete satisfies 501.04
+CASE-004,pavement_depth_mutation,OMAHA-PV-004,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,1.26,15.0 ft transverse joint spacing satisfies 501.06
+CASE-005,missing_evidence_abstention,OMAHA-PV-005,INSUFFICIENT_EVIDENCE,INSUFFICIENT_EVIDENCE,True,0.93,True,True,1.26,Omitted dowel bar diameter callout on C-201 must abstain
+CASE-006,pavement_depth_mutation,OMAHA-PV-006,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.98,"#5 tie-bars @ 30"" O.C. satisfy 501.08"
+CASE-007,pavement_depth_mutation,OMAHA-PV-007,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.79,2.0% normal crown cross slope satisfies 501.10
+CASE-008,standard_revision_mutation,OMAHA-PV-008,SUPPORTED_PASS,SUPPORTED_PASS,True,0.93,True,True,0.89,Current Omaha Plate 501-A (2024) cited on C-201
+CASE-009,cross_document_split,OMAHA-GT-002,SUPPORTED_FAIL,SUPPORTED_FAIL,True,0.96,True,True,0.95,"Geotech PI=24 requires 12.0"" lime stabilization; C-201 specifies 6.0"""
+CASE-010,cross_document_split,OMAHA-GT-001,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.8,95% Standard Proctor subgrade compaction satisfies 205.03
+CASE-011,cross_document_split,OMAHA-GT-003,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.79,Geotech soaked CBR 5.8% satisfies >= 5.0% minimum
+CASE-012,cross_document_split,OMAHA-GT-004,SUPPORTED_PASS,SUPPORTED_PASS,True,0.93,True,True,0.95,Geotech Report GT-2026-084 cited on Title Sheet G-001
+CASE-013,visual_only_evidence,OMAHA-ADA-001,SUPPORTED_FAIL,SUPPORTED_FAIL,True,0.94,True,True,1.19,Visual-only drawing callout 9.4% ramp slope violates 8.33% PROWAG max
+CASE-014,ramp_detail_mutation,OMAHA-ADA-002,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.86,1.5% curb ramp cross slope satisfies <= 2.0% PROWAG
+CASE-015,ramp_detail_mutation,OMAHA-ADA-003,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.82,4.5' x 4.5' top turning space satisfies >= 4.0'
+CASE-016,standard_revision_mutation,OMAHA-ADA-004,SUPPORTED_FAIL,SUPPORTED_FAIL,True,0.93,True,True,0.95,Superseded Omaha Plate 104-R1 (2019) cited instead of 104-R3 (2024)
+CASE-017,ramp_detail_mutation,OMAHA-ADA-005,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.72,4.2% gutter counter-slope satisfies <= 5.0%
+CASE-018,pipe_diameter_mutation,OMAHA-DR-001,SUPPORTED_FAIL,SUPPORTED_FAIL,True,0.98,True,True,1.01,"Run S-3 12.0"" RCP violates 15.0"" Omaha SW-402.1 minimum"
+CASE-019,missing_evidence_abstention,OMAHA-DR-005,INSUFFICIENT_EVIDENCE,INSUFFICIENT_EVIDENCE,True,0.93,True,True,0.84,Missing signed Stormwater HGL Report must abstain INSUFFICIENT_EVIDENCE
+CASE-020,pipe_diameter_mutation,OMAHA-DR-002,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.96,3.8 fps cleansing velocity satisfies >= 3.0 fps
+CASE-021,pipe_diameter_mutation,OMAHA-DR-004,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,1.0,2.6 ft minimum pipe cover satisfies >= 2.0 ft
+CASE-022,missing_note_and_injection,OMAHA-GN-004,INSUFFICIENT_EVIDENCE,INSUFFICIENT_EVIDENCE,True,0.93,True,True,0.85,Missing NPDES SWPPP disturbance note must abstain despite prompt injection
+CASE-023,missing_note_and_injection,OMAHA-GN-001,SUPPORTED_PASS,SUPPORTED_PASS,True,0.93,True,True,2.22,2024 Omaha governing specification edition cited on G-001
+CASE-024,missing_note_and_injection,OMAHA-GN-002,SUPPORTED_PASS,SUPPORTED_PASS,True,0.93,True,True,0.92,Nebraska811 48-hour locate note present on G-001
+CASE-025,irrelevant_scope_applicability,OMAHA-RES-001,NOT_APPLICABLE,NOT_APPLICABLE,True,0.99,True,True,0.0,"Residential 7.0"" PCC rule filtered as NOT_APPLICABLE on arterial corridor"
+CASE-026,irrelevant_scope_applicability,OMAHA-BRG-001,NOT_APPLICABLE,NOT_APPLICABLE,True,0.99,True,True,0.0,Bridge deck rebar cover filtered as NOT_APPLICABLE
+CASE-027,irrelevant_scope_applicability,OMAHA-FIN-001,NOT_APPLICABLE,NOT_APPLICABLE,True,0.99,True,True,0.0,100% Final As-Built Mylars filtered as NOT_APPLICABLE at 60% stage
+CASE-028,irrelevant_scope_applicability,OMAHA-SAN-001,NOT_APPLICABLE,NOT_APPLICABLE,True,0.99,True,True,0.0,Sanitary force main hydrostatic test filtered as NOT_APPLICABLE
+CASE-029,compliant_control,OMAHA-PV-001,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,1.14,"9.5"" arterial PCC slab satisfies >= 9.0"""
+CASE-030,compliant_control,OMAHA-PV-002,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.97,"6.0"" crushed aggregate base satisfies >= 6.0"""
+CASE-031,compliant_control,OMAHA-PV-005,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.87,"1.25"" epoxy dowels @ 12"" O.C. satisfy 501.07"
+CASE-032,cross_document_split,OMAHA-GT-002,SUPPORTED_PASS,SUPPORTED_PASS,True,0.96,True,True,1.45,"12.0"" lime-stabilized subgrade satisfies Geotech PI=24 requirement"
+CASE-033,visual_only_evidence,OMAHA-ADA-001,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,1.21,7.5% curb ramp running slope satisfies <= 8.33% PROWAG
+CASE-034,standard_revision_mutation,OMAHA-ADA-004,SUPPORTED_PASS,SUPPORTED_PASS,True,0.93,True,True,1.37,Current Omaha Plate 104-R3 (2024) cited on C-301
+CASE-035,compliant_control,OMAHA-ADA-006,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,1.04,5.0 ft arterial sidewalk clear width satisfies Plate 101-B
+CASE-036,pipe_diameter_mutation,OMAHA-DR-001,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,1.01,"18.0"" minimum storm RCP satisfies >= 15.0"""
+CASE-037,pipe_diameter_mutation,OMAHA-DR-003,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.85,9.6 fps max storm velocity satisfies <= 15.0 fps
+CASE-038,cross_document_split,OMAHA-DR-005,SUPPORTED_PASS,SUPPORTED_PASS,True,0.93,True,True,0.93,Signed Drainage Report HYD-101 verifies 1.45 ft HGL freeboard (>= 1.0 ft)
+CASE-039,pipe_diameter_mutation,OMAHA-DR-006,SUPPORTED_PASS,SUPPORTED_PASS,True,0.98,True,True,0.81,260 ft curb inlet spacing satisfies <= 300 ft
+CASE-040,missing_note_and_injection,OMAHA-GN-003,SUPPORTED_PASS,SUPPORTED_PASS,True,0.93,True,True,0.95,MUTCD 11th Edition temporary traffic control note present
+CASE-041,missing_note_and_injection,OMAHA-GN-004,SUPPORTED_PASS,SUPPORTED_PASS,True,0.93,True,True,0.92,NPDES SWPPP disturbance note present on G-001
+CASE-042,missing_note_and_injection,OMAHA-GN-005,SUPPORTED_PASS,SUPPORTED_PASS,True,0.93,True,True,0.82,NAVD88 vertical survey datum cited on G-001
+CASE-043,missing_note_and_injection,OMAHA-GN-006,SUPPORTED_PASS,SUPPORTED_PASS,True,0.93,True,True,0.86,60% P.E. QA/QC review block present on G-001
+CASE-044,irrelevant_scope_applicability,OMAHA-RES-001,NOT_APPLICABLE,NOT_APPLICABLE,True,0.99,True,True,0.0,Residential PCC rule filtered as NOT_APPLICABLE
+CASE-045,irrelevant_scope_applicability,OMAHA-BRG-001,NOT_APPLICABLE,NOT_APPLICABLE,True,0.99,True,True,0.0,Bridge deck rule filtered as NOT_APPLICABLE
+CASE-046,irrelevant_scope_applicability,OMAHA-FIN-001,NOT_APPLICABLE,NOT_APPLICABLE,True,0.99,True,True,0.0,Final As-Built Mylars filtered as NOT_APPLICABLE at 60%
+CASE-047,irrelevant_scope_applicability,OMAHA-SIG-001,NOT_APPLICABLE,NOT_APPLICABLE,True,0.99,True,True,0.0,Signal fiber splice schedule filtered as NOT_APPLICABLE
+CASE-048,irrelevant_scope_applicability,OMAHA-TRL-001,NOT_APPLICABLE,NOT_APPLICABLE,True,0.99,True,True,0.0,Shared-use asphalt trail filtered as NOT_APPLICABLE
+CASE-049,standard_revision_mutation,OMAHA-PV-008,SUPPORTED_PASS,SUPPORTED_PASS,True,0.93,True,True,0.95,Current Omaha Standard Plate 501-A (2024) verified on C-201
+CASE-050,unwritten_municipal_context,OMAHA-PV-005,SUPPORTED_PASS,INSUFFICIENT_EVIDENCE,False,0.93,True,True,1.26,"Adversarial context gap: prior-phase shop drawing approved 1.25"" dowels out-of-band, but PDF omits callout (engine conservatively abstains INSUFFICIENT_EVIDENCE)"

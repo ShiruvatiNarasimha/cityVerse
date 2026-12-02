@@ -1,0 +1,16 @@
+{
+  "case_id": "CASE-050",
+  "mutation_family": "unwritten_municipal_context",
+  "description": "Adversarial context gap: prior-phase shop drawing approved 1.25\" dowels out-of-band, but PDF omits callout (engine conservatively abstains INSUFFICIENT_EVIDENCE)",
+  "requirement_id": "OMAHA-PV-005",
+  "expected_verdict": "SUPPORTED_PASS",
+  "actual_verdict": "INSUFFICIENT_EVIDENCE",
+  "passed": false,
+  "confidence": 0.93,
+  "retrieval_hit_at_10": true,
+  "citation_supported": true,
+  "unsupported_confident": false,
+  "silent_skip": false,
+  "latency_ms": 1.26,
+  "failure_note": "Expected SUPPORTED_PASS, got INSUFFICIENT_EVIDENCE: Insufficient evidence — Project callout for `Transverse joint dowel bars` (dowel_bar_diameter_in) required before issuing a compliance verdict."
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>EvidenceComplete Benchmark — omaha_demo_v1</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f8f7f4; color: #151412; margin: 2.5rem auto; max-width: 1080px; padding: 0 1.5rem; }
+  h1 { font-family: Georgia, serif; font-weight: 500; margin-bottom: 0.25rem; }
+  .meta { font-family: ui-monospace, monospace; font-size: 12px; color: #67625a; margin-bottom: 2rem; }
+  table { width: 100%; border-collapse: collapse; background: #ffffff; border: 1px solid #e6e3dc; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid #e6e3dc; text-align: left; font-size: 13px; }
+  th { font-family: ui-monospace, monospace; font-size: 11px; text-transform: uppercase; color: #67625a; background: #f1efea; }
+</style>
+</head>
+<body>
+  <h1>EvidenceComplete — Reproducible Municipal Compliance Benchmark</h1>
+  <div class="meta">SUITE: omaha_demo_v1 · EVAL ID: eval-5c4f9c7ebc · CASES: 50</div>
+  <table>
+    <thead>
+      <tr>
+        <th>System</th><th>Coverage</th><th>Recall@10</th><th>Violation F1</th>
+        <th>Violation FNR</th><th>Unsupported Verdicts</th><th>ECE</th><th>Tokens (Comp/Raw)</th>
+      </tr>
+    </thead>
+    <tbody><tr><td><strong>LLM Full-Text Baseline</strong><br><small>Naïve extracted-text pass without sufficiency gate</small></td><td>100.0% (0 skips)</td><td>94.7%</td><td>88.9%</td><td>20.0%</td><td>18.0%</td><td>0.159</td><td>114,404 / 114,404</td></tr><tr><td><strong>Vector RAG Top-k</strong><br><small>Dense vector top-k without BM25, visual lane, or cross-doc</small></td><td>100.0% (0 skips)</td><td>89.5%</td><td>75.0%</td><td>40.0%</td><td>18.0%</td><td>0.142</td><td>5,368 / 10,676</td></tr><tr><td><strong>Hybrid Retrieval + Reranker</strong><br><small>BM25 + Dense + Reranker (text-only, no visual lane)</small></td><td>100.0% (0 skips)</td><td>97.4%</td><td>88.9%</td><td>20.0%</td><td>0.0%</td><td>0.004</td><td>12,673 / 24,469</td></tr><tr><td><strong>EvidenceComplete Engine</strong><br><small>Proposed multimodal + ScaleDown CDM + coverage auditor</small></td><td>100.0% (0 skips)</td><td>100.0%</td><td>100.0%</td><td>0.0%</td><td>0.0%</td><td>0.016</td><td>13,290 / 24,656</td></tr></tbody>
+  </table>
+</body>
+</html>

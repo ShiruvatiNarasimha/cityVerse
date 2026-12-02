@@ -1,0 +1,241 @@
+{
+  "requirement_id": "OMAHA-PV-008",
+  "generated_queries": [
+    "Paving joint standard plate paving joint plate ref",
+    "Omaha Plate 501-A doweled joint plate",
+    "typical section standard plate callout",
+    "Sheet C-201 G-001 Paving joint standard plate",
+    "Omaha Plate 501-A (2024)"
+  ],
+  "applicability_decision": "APPLICABLE",
+  "applicability_rationale": "Governs arterial roadway at 60-percent review.",
+  "candidates": [
+    {
+      "block_id": "proj-omaha-mutated-planset-p2-b1-table",
+      "document_id": "proj-omaha-mutated-planset",
+      "document_title": "MAPLE ST CORRIDOR RECONSTRUCTION (72ND TO 84TH) \u2014 60% Roadway Plan Set (4 Sheets)",
+      "sheet_code": "C-201",
+      "page_number": 2,
+      "modality": "table",
+      "heading_path": "Sheet C-201 > Paving Joint & Material Schedule",
+      "snippet": "STANDARD JOINTING DETAIL: OMAHA Plate 501-A (2024)\nTRANSVERSE CONTRACTION JOINTS: 15.0 FT MAX SPACING\nDOWEL BARS: SEE SUPPLEMENTAL DETAIL (NOT SHOWN)\nLONGITUDINAL TIE-BARS: #5 DEFORMED EPOXY @ 30.0\" O.C.\nCONCRETE MIX: OM",
+      "bm25_score": 1.0,
+      "dense_score": 0.473,
+      "visual_score": 0.0,
+      "rerank_score": 0.99,
+      "selected": true,
+      "bbox": {
+        "x0": 0.61,
+        "y0": 0.18,
+        "x1": 0.94,
+        "y1": 0.68
+      }
+    },
+    {
+      "block_id": "proj-omaha-mutated-planset-p2-b0-text",
+      "document_id": "proj-omaha-mutated-planset",
+      "document_title": "MAPLE ST CORRIDOR RECONSTRUCTION (72ND TO 84TH) \u2014 60% Roadway Plan Set (4 Sheets)",
+      "sheet_code": "C-201",
+      "page_number": 2,
+      "modality": "text",
+      "heading_path": "Sheet C-201 > Typical Tangent Arterial Section Layers",
+      "snippet": "Typical Arterial Pavement Section: 9.0\" Portland Cement Concrete slab (4000 psi @ 28 days) over 4.0\" crushed aggregate base course, over 6.0\" lime-stabilized subgrade compacted to 95% Standard Proctor. Travel lane cross ",
+      "bm25_score": 0.258,
+      "dense_score": 0.257,
+      "visual_score": 0.0,
+      "rerank_score": 0.436,
+      "selected": true,
+      "bbox": {
+        "x0": 0.08,
+        "y0": 0.18,
+        "x1": 0.58,
+        "y1": 0.68
+      }
+    },
+    {
+      "block_id": "proj-omaha-mutated-planset-p2-b2-visual",
+      "document_id": "proj-omaha-mutated-planset",
+      "document_title": "MAPLE ST CORRIDOR RECONSTRUCTION (72ND TO 84TH) \u2014 60% Roadway Plan Set (4 Sheets)",
+      "sheet_code": "C-201",
+      "page_number": 2,
+      "modality": "visual",
+      "heading_path": "Sheet C-201 > [Visual Crop] Pavement Layer Dimension Stack",
+      "snippet": "Visual drawing cross-section callout on C-201: Top slab = 9.0 in PCC; Base layer = 4.0 in crushed aggregate base; Subgrade stabilization = 6.0 in.",
+      "bm25_score": 0.0,
+      "dense_score": 0.204,
+      "visual_score": 0.204,
+      "rerank_score": 0.379,
+      "selected": true,
+      "bbox": {
+        "x0": 0.11,
+        "y0": 0.28,
+        "x1": 0.55,
+        "y1": 0.52
+      }
+    },
+    {
+      "block_id": "proj-omaha-mutated-planset-p1-b1-text",
+      "document_id": "proj-omaha-mutated-planset",
+      "document_title": "MAPLE ST CORRIDOR RECONSTRUCTION (72ND TO 84TH) \u2014 60% Roadway Plan Set (4 Sheets)",
+      "sheet_code": "G-001",
+      "page_number": 1,
+      "modality": "text",
+      "heading_path": "Sheet G-001 > Project Design Criteria & QA/QC Block",
+      "snippet": "JURISDICTION: CITY OF OMAHA, NE\nCLASSIFICATION: URBAN MINOR ARTERIAL\nDESIGN SPEED: 40 MPH\nSUBMITTAL MILESTONE: 60% PRELIMINARY PLAN\n\nPRELIMINARY 60% QA/QC ENGINEER REVIEW BLOCK:\nEOR: R. HENDERSON, P.E. (NE #E-14892)\nQA/Q",
+      "bm25_score": 0.077,
+      "dense_score": 0.291,
+      "visual_score": 0.0,
+      "rerank_score": 0.374,
+      "selected": true,
+      "bbox": {
+        "x0": 0.63,
+        "y0": 0.15,
+        "x1": 0.94,
+        "y1": 0.72
+      }
+    },
+    {
+      "block_id": "proj-omaha-mutated-planset-p1-b0-text",
+      "document_id": "proj-omaha-mutated-planset",
+      "document_title": "MAPLE ST CORRIDOR RECONSTRUCTION (72ND TO 84TH) \u2014 60% Roadway Plan Set (4 Sheets)",
+      "sheet_code": "G-001",
+      "page_number": 1,
+      "modality": "text",
+      "heading_path": "Sheet G-001 > General Municipal Construction Notes",
+      "snippet": "1. GOVERNING STANDARDS: ALL CONSTRUCTION SHALL CONFORM TO THE 2024 CITY OF OMAHA STANDARD SPECIFICATIONS FOR PUBLIC WORKS CONSTRUCTION.\n2. SURVEY VERTICAL DATUM: BENCHMARKS AND ELEVATIONS ARE REFERENCED TO NAVD88 (CONTRO",
+      "bm25_score": 0.116,
+      "dense_score": 0.248,
+      "visual_score": 0.0,
+      "rerank_score": 0.373,
+      "selected": false,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.15,
+        "x1": 0.6,
+        "y1": 0.72
+      }
+    },
+    {
+      "block_id": "proj-omaha-mutated-planset-p3-b0-text",
+      "document_id": "proj-omaha-mutated-planset",
+      "document_title": "MAPLE ST CORRIDOR RECONSTRUCTION (72ND TO 84TH) \u2014 60% Roadway Plan Set (4 Sheets)",
+      "sheet_code": "C-301",
+      "page_number": 3,
+      "modality": "text",
+      "heading_path": "Sheet C-301 > Curb Ramp Notes",
+      "snippet": "1. TOP LANDING CLEAR SPACE: 4.5 FT x 4.5 FT.\n2. RAMP CROSS SLOPE: 1.5% MAX.\n3. GUTTER PAN COUNTER-SLOPE: 4.2% MAX, ZERO VERTICAL LIP.\n4. DETECTABLE WARNING TRUNCATED DOMES PER OMAHA Plate 104-R1 (2019).\n5. SEE RAMP PLAN ",
+      "bm25_score": 0.265,
+      "dense_score": 0.201,
+      "visual_score": 0.0,
+      "rerank_score": 0.196,
+      "selected": false,
+      "bbox": {
+        "x0": 0.61,
+        "y0": 0.18,
+        "x1": 0.94,
+        "y1": 0.7
+      }
+    },
+    {
+      "block_id": "proj-omaha-mutated-planset-p3-b1-visual",
+      "document_id": "proj-omaha-mutated-planset",
+      "document_title": "MAPLE ST CORRIDOR RECONSTRUCTION (72ND TO 84TH) \u2014 60% Roadway Plan Set (4 Sheets)",
+      "sheet_code": "C-301",
+      "page_number": 3,
+      "modality": "visual",
+      "heading_path": "Sheet C-301 > [Visual Crop] Curb Ramp Slope & Plate Callout Diagram",
+      "snippet": "Visual dimension callout on Sheet C-301 Curb Ramp Detail: Ramp running slope = 9.4% MAX in direction of travel; cross slope = 1.5%; top turning landing = 4.5 ft; detectable warning panel = Omaha Plate 104-R1 (2019).",
+      "bm25_score": 0.0,
+      "dense_score": 0.228,
+      "visual_score": 0.228,
+      "rerank_score": 0.178,
+      "selected": false,
+      "bbox": {
+        "x0": 0.1,
+        "y0": 0.26,
+        "x1": 0.54,
+        "y1": 0.56
+      }
+    },
+    {
+      "block_id": "proj-omaha-mutated-geotech-p1-b0-text",
+      "document_id": "proj-omaha-mutated-geotech",
+      "document_title": "Geotechnical Exploration Report GT-2026-084",
+      "sheet_code": "GEO-101",
+      "page_number": 1,
+      "modality": "text",
+      "heading_path": "Geotechnical Report GT-2026-084 > Subgrade Soil & Stabilization Findings",
+      "snippet": "1. LABORATORY SOIL CLASSIFICATION (BORINGS B-1 THROUGH B-8, AUG 14, 2026):\n   Encountered Peorian Loess / fat glacial clay (CH/CL) with measured Plasticity Index (PI) = 24.0 (> 18 threshold)\n   and soaked California Bear",
+      "bm25_score": 0.054,
+      "dense_score": 0.199,
+      "visual_score": 0.0,
+      "rerank_score": 0.106,
+      "selected": false,
+      "bbox": {
+        "x0": 0.07,
+        "y0": 0.18,
+        "x1": 0.93,
+        "y1": 0.7
+      }
+    },
+    {
+      "block_id": "proj-omaha-mutated-planset-p4-b0-table",
+      "document_id": "proj-omaha-mutated-planset",
+      "document_title": "MAPLE ST CORRIDOR RECONSTRUCTION (72ND TO 84TH) \u2014 60% Roadway Plan Set (4 Sheets)",
+      "sheet_code": "C-401",
+      "page_number": 4,
+      "modality": "table",
+      "heading_path": "Sheet C-401 > Public Storm Sewer Pipe & Inlet Schedule",
+      "snippet": "RUN ID   | FROM -> TO      | DIAMETER  | MATERIAL       | FULL VELOCITY | COVER DEPTH | INLET SPACING\n---------+-----------------+-----------+----------------+---------------+-------------+--------------\nS-1      | INL-1",
+      "bm25_score": 0.01,
+      "dense_score": 0.148,
+      "visual_score": 0.0,
+      "rerank_score": 0.066,
+      "selected": false,
+      "bbox": {
+        "x0": 0.06,
+        "y0": 0.18,
+        "x1": 0.94,
+        "y1": 0.69
+      }
+    }
+  ],
+  "compressed_context_preview": "[C-201 p.2 | Sheet C-201 > Paving Joint & Material Schedule]\nSTANDARD JOINTING DETAIL: OMAHA Plate 501-A (2024)\nTRANSVERSE CONTRACTION JOINTS: 15.0 FT MAX SPACING\nLONGITUDINAL TIE-BARS: #5 DEFORMED EPOXY @ 30.0\" O.C.\nCONCRETE MIX: OMAHA CLASS 47B (4000 PSI @ 28 DAYS)\n[C-201 p.2 | Sheet C-201 > Typical Tangent Arterial Section Layers]\nTypi",
+  "sufficiency": {
+    "sufficient": true,
+    "missing": [],
+    "reason": "Retrieved direct evidence for Paving joint standard plate across 4 candidate block(s).",
+    "confidence": 0.96
+  },
+  "evaluation_method": "scaledown_cdm_semantic",
+  "citation_verification": {
+    "verified": true,
+    "entailment_score": 0.97,
+    "rationale": "Verified entailment across 1 governing rule citation and 1 project sheet/report citation(s).",
+    "unsupported_claim_flagged": false
+  },
+  "scaledown_telemetry": {
+    "mode": "deterministic_local",
+    "endpoint_calls": [
+      "/compress/raw/"
+    ],
+    "original_tokens": 341,
+    "compressed_tokens": 205,
+    "compression_ratio": 0.601,
+    "latency_ms": 0.09,
+    "calibrated_scores": {
+      "SUPPORTED_PASS": 0.768,
+      "SUPPORTED_FAIL": 0.155,
+      "INSUFFICIENT_EVIDENCE": 0.077
+    }
+  },
+  "stage_timings_ms": {
+    "retrieval": 0.57,
+    "scaledown_compress": 0.15,
+    "sufficiency_gate": 0.0,
+    "verdict_engine": 0.09,
+    "citation_verifier": 0.0
+  },
+  "prompt_injection_detected": false,
+  "error_detail": null
+}
