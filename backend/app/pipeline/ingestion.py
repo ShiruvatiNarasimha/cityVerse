@@ -536,7 +536,7 @@ def _persist_generated_artifacts(
     )
 
 
-def ensure_seed_data(target_db: Database | None = None) -> None:
+def ensure_seed_data(target_db: Database | None = None, *, render_pngs: bool = False) -> None:
     """
     Idempotently seeds the City of Omaha 2024 + 2019 corpus, compiled atomic requirement registry,
     and two synthetic 60% roadway submittal packages (`proj-omaha-mutated` and `proj-omaha-compliant`).
@@ -564,7 +564,7 @@ def ensure_seed_data(target_db: Database | None = None) -> None:
             ),
         )
 
-    spec_pdfs = generate_jurisdiction_spec_pdfs()
+    spec_pdfs = generate_jurisdiction_spec_pdfs(render_pngs=render_pngs)
     target_dir = settings.artifacts_dir / "jurisdiction_omaha"
 
     jdoc_rows: list[tuple[Any, ...]] = []
@@ -735,6 +735,7 @@ def ensure_seed_data(target_db: Database | None = None) -> None:
         "proj-omaha-mutated",
         "MAPLE ST CORRIDOR RECONSTRUCTION (72ND TO 84TH)",
         variant="mutated",
+        render_pngs=render_pngs,
     )
     _persist_generated_artifacts(store, "proj-omaha-mutated", mut_artifacts)
 
@@ -742,5 +743,6 @@ def ensure_seed_data(target_db: Database | None = None) -> None:
         "proj-omaha-compliant",
         "72ND & DODGE ARTERIAL REHABILITATION",
         variant="compliant",
+        render_pngs=render_pngs,
     )
     _persist_generated_artifacts(store, "proj-omaha-compliant", comp_artifacts)

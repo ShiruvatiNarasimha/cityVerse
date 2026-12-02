@@ -13,7 +13,7 @@ from typing import Any
 import numpy as np
 from rank_bm25 import BM25Okapi
 
-from app.config import BACKEND_ROOT
+from app.config import ensure_writable_dir, settings
 from app.pipeline.ingestion import compute_dense_embedding
 from app.specgraph.engine import normalize_unit
 from app.specgraph.schemas import (
@@ -567,8 +567,8 @@ def run_specgraph_evaluation(
     }
 
     eval_id = f"sgeval_{uuid.uuid4().hex[:10]}"
-    out_dir = (output_root or (BACKEND_ROOT / "results")) / suite
-    out_dir.mkdir(parents=True, exist_ok=True)
+    base_out = output_root or settings.results_dir
+    out_dir = ensure_writable_dir(base_out / suite, f"results/{suite}")
 
     response = SGEvalRunResponse(
         eval_id=eval_id,

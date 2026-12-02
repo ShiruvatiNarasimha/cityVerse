@@ -13,7 +13,7 @@ from typing import Any, Literal
 
 import numpy as np
 
-from app.config import BACKEND_ROOT
+from app.config import ensure_writable_dir, settings
 from app.pipeline.engine import run_project_review
 from app.pipeline.ingestion import ensure_seed_data
 from app.schemas import (
@@ -345,7 +345,8 @@ def run_evaluation_suite(
     failures = [c for c in ec_case_results if not c.passed]
 
     # Write reproducible artifacts (`results/<suite>/metrics.json`, `per_case.csv`, `failures/`, `retrieval_traces/`, `report.html`)
-    results_dir = (output_root or (BACKEND_ROOT / "results")) / suite
+    base_out = output_root or settings.results_dir
+    results_dir = ensure_writable_dir(base_out / suite, f"results/{suite}")
     (results_dir / "failures").mkdir(parents=True, exist_ok=True)
     (results_dir / "retrieval_traces").mkdir(parents=True, exist_ok=True)
 

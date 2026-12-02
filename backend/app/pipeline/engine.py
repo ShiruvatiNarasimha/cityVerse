@@ -229,6 +229,7 @@ def run_project_review(
     use_scaledown_live: bool = True,
     persist: bool = True,
     target_db: Database | None = None,
+    fixed_review_id: str | None = None,
 ) -> dict[str, Any]:
     """
     Executes a complete municipal plan compliance review and returns the ReviewManifest,
@@ -286,7 +287,7 @@ def run_project_review(
         if dec == "APPLICABLE":
             applicable_ids.append(req.requirement_id)
 
-    review_id = f"rev-{uuid.uuid4().hex[:10]}"
+    review_id = fixed_review_id or f"rev-{uuid.uuid4().hex[:10]}"
     retriever = HybridMultimodalRetriever(project_id=project_id, target_db=store)
 
     findings: list[ReviewFinding] = []
@@ -304,7 +305,11 @@ def run_project_review(
         if app_dec == "NOT_APPLICABLE":
             elapsed = round((time.perf_counter() - req_t0) * 1000.0, 2)
             finding = ReviewFinding(
-                finding_id=f"fnd-{uuid.uuid4().hex[:10]}",
+                finding_id=(
+                    f"fnd-{review_id}-{req.requirement_id}"
+                    if fixed_review_id
+                    else f"fnd-{uuid.uuid4().hex[:10]}"
+                ),
                 review_id=review_id,
                 requirement_id=req.requirement_id,
                 title=req.title,
@@ -698,7 +703,11 @@ def run_project_review(
             elapsed = round((time.perf_counter() - req_t0) * 1000.0, 2)
             findings.append(
                 ReviewFinding(
-                    finding_id=f"fnd-{uuid.uuid4().hex[:10]}",
+                    finding_id=(
+                        f"fnd-{review_id}-{req.requirement_id}"
+                        if fixed_review_id
+                        else f"fnd-{uuid.uuid4().hex[:10]}"
+                    ),
                     review_id=review_id,
                     requirement_id=req.requirement_id,
                     title=req.title,
@@ -756,7 +765,11 @@ def run_project_review(
             elapsed = round((time.perf_counter() - req_t0) * 1000.0, 2)
             findings.append(
                 ReviewFinding(
-                    finding_id=f"fnd-{uuid.uuid4().hex[:10]}",
+                    finding_id=(
+                        f"fnd-{review_id}-{req.requirement_id}"
+                        if fixed_review_id
+                        else f"fnd-{uuid.uuid4().hex[:10]}"
+                    ),
                     review_id=review_id,
                     requirement_id=req.requirement_id,
                     title=req.title,
@@ -854,7 +867,7 @@ def run_project_review(
         now = utc_now_iso()
         with store.session() as conn:
             conn.execute(
-                "INSERT INTO reviews (id, project_id, pipeline_mode, manifest_json, created_at) VALUES (?, ?, ?, ?, ?)",
+                "INSERT OR REPLACE INTO reviews (id, project_id, pipeline_mode, manifest_json, created_at) VALUES (?, ?, ?, ?, ?)",
                 (review_id, project_id, pipeline_mode, manifest.model_dump_json(), now),
             )
         finding_rows: list[tuple[Any, ...]] = []
@@ -885,12 +898,12 @@ def run_project_review(
                     )
                 )
         store.execute_many(
-            "INSERT INTO findings (id, review_id, requirement_id, verdict, confidence, payload_json, trace_json) VALUES (?, ?, ?, ?, ?, ?, ?)",
+            "INSERT OR REPLACE INTO findings (id, review_id, requirement_id, verdict, confidence, payload_json, trace_json) VALUES (?, ?, ?, ?, ?, ?, ?)",
             finding_rows,
         )
         if cit_rows:
             store.execute_many(
-                "INSERT INTO citations (id, review_id, finding_id, source_kind, document_id, page_number, payload_json) VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "INSERT OR REPLACE INTO citations (id, review_id, finding_id, source_kind, document_id, page_number, payload_json) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 cit_rows,
             )
 

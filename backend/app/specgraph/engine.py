@@ -514,6 +514,7 @@ def compare_editions(
     use_scaledown_live: bool = False,
     persist: bool = True,
     target_db: Database | None = None,
+    fixed_run_id: str | None = None,
 ) -> dict[str, Any]:
     """
     Runs the full SpecGraph CI comparison between two editions of a municipality's standards,
@@ -555,7 +556,7 @@ def compare_editions(
 
     aligned_pairs, rerank_count = cascade_match_requirements(old_reqs, new_reqs)
 
-    run_id = f"diff_{uuid.uuid4().hex[:10]}"
+    run_id = fixed_run_id or f"diff_{uuid.uuid4().hex[:10]}"
     now = utc_now_iso()
     change_events: list[dict[str, Any]] = []
     pair_latencies: list[float] = []
@@ -587,7 +588,8 @@ def compare_editions(
         apps = active.get("applicability") or ["general"]
         domain = apps[0].replace("_", " ").title()
 
-        ev_id = f"chg_{uuid.uuid4().hex[:10]}"
+        sec_slug = re.sub(r"[^A-Za-z0-9]+", "_", str(active.get("section_id", "item"))).strip("_")
+        ev_id = f"chg_{run_id}_{sec_slug}" if fixed_run_id else f"chg_{uuid.uuid4().hex[:10]}"
         ev_dict = {
             "id": ev_id,
             "run_id": run_id,
@@ -685,7 +687,7 @@ def compare_editions(
         with store.session() as conn:
             conn.execute(
                 """
-                INSERT INTO sg_diff_runs
+                INSERT OR REPLACE INTO sg_diff_runs
                 (id, jurisdiction, from_edition, to_edition, from_hash, to_hash, status, summary_json, cost_telemetry_json, created_at)
                 VALUES (?, ?, ?, ?, ?, ?, 'completed', ?, ?, ?)
                 """,
@@ -703,7 +705,7 @@ def compare_editions(
             )
         store.execute_many(
             """
-            INSERT INTO sg_change_events
+            INSERT OR REPLACE INTO sg_change_events
             (id, run_id, jurisdiction, domain, change_type, material, decision, confidence, old_req_json, new_req_json, structured_diff_json, impact_json, precedence_chain_json, review_state, reviewer_ruling, reviewer_notes, superseded_by_id, created_at)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unreviewed', NULL, NULL, NULL, ?)
             """,

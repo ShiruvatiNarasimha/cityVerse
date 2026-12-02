@@ -37,16 +37,20 @@ def update_scaledown_config(req: ScaleDownConfigUpdate) -> dict[str, Any]:
     settings.scaledown_api_key = req.api_key.strip()
     settings.scaledown_api_url = req.api_url.strip().rstrip("/")
 
-    # Persist into backend/.env locally (ignored by git) for developer convenience
-    env_path = BACKEND_ROOT / ".env"
-    lines: list[str] = []
-    if env_path.exists():
-        for ln in env_path.read_text(encoding="utf-8").splitlines():
-            if not ln.startswith(("SCALEDOWN_API_KEY=", "SCALEDOWN_API_URL=")):
-                lines.append(ln)
-    lines.append(f"SCALEDOWN_API_KEY={settings.scaledown_api_key}")
-    lines.append(f"SCALEDOWN_API_URL={settings.scaledown_api_url}")
-    env_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    # Persist into backend/.env locally when running on a writable dev filesystem
+    if not settings.is_serverless:
+        try:
+            env_path = BACKEND_ROOT / ".env"
+            lines: list[str] = []
+            if env_path.exists():
+                for ln in env_path.read_text(encoding="utf-8").splitlines():
+                    if not ln.startswith(("SCALEDOWN_API_KEY=", "SCALEDOWN_API_URL=")):
+                        lines.append(ln)
+            lines.append(f"SCALEDOWN_API_KEY={settings.scaledown_api_key}")
+            lines.append(f"SCALEDOWN_API_URL={settings.scaledown_api_url}")
+            env_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        except OSError:
+            pass
 
     probe = scaledown_client.test_live_connection()
     return {

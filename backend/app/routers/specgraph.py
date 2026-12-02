@@ -2,14 +2,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import uuid
 from pathlib import Path
 from typing import Any
 
+import pymupdf
 from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 
-from app.specgraph.corpora_fixtures import ensure_specgraph_seed
+from app.specgraph.corpora_fixtures import ensure_specgraph_corpus_pdf, ensure_specgraph_seed
 from app.specgraph.engine import (
     compare_editions,
     ingest_specgraph_corpus_pdf,
@@ -243,10 +245,24 @@ def get_project_regression(project_id: str, reg_id: str) -> dict[str, Any]:
 
 @router.get("/specgraph/requirements/{req_id:path}/image")
 def get_specgraph_requirement_image(req_id: str) -> FileResponse:
-    row = db.fetch_one("SELECT image_path FROM sg_requirements WHERE id = ?", (req_id,))
-    if not row or not row.get("image_path") or not Path(row["image_path"]).exists():
+    row = db.fetch_one("SELECT corpus_id, image_path FROM sg_requirements WHERE id = ?", (req_id,))
+    if not row or not row.get("image_path"):
         raise HTTPException(status_code=404, detail=f"Rendered page image for `{req_id}` not found.")
-    return FileResponse(row["image_path"], media_type="image/png")
+
+    img_file = Path(row["image_path"])
+    if not img_file.exists():
+        pdf_file = ensure_specgraph_corpus_pdf(row["corpus_id"])
+        m_idx = re.search(r"_item_(\d+)\.png$", str(img_file))
+        if pdf_file and pdf_file.exists() and m_idx:
+            page_idx = int(m_idx.group(1)) - 1
+            img_file.parent.mkdir(parents=True, exist_ok=True)
+            with pymupdf.open(str(pdf_file)) as doc:
+                if 0 <= page_idx < len(doc):
+                    doc[page_idx].get_pixmap(dpi=126).save(str(img_file))
+
+    if not img_file.exists():
+        raise HTTPException(status_code=404, detail=f"Rendered page image for `{req_id}` not found.")
+    return FileResponse(str(img_file), media_type="image/png")
 
 
 @router.get("/specgraph/evals")

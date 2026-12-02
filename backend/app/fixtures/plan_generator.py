@@ -80,8 +80,12 @@ def _draw_engineering_frame(
     page.insert_text(pymupdf.Point(w - 158, h - 34), sheet_code, fontsize=14, fontname="cour", color=ink)
 
 
-def generate_jurisdiction_spec_pdfs(out_dir: Path | None = None) -> dict[str, str]:
-    """Renders reference PDFs and page PNGs for the Omaha 2024 governing specification corpus."""
+def generate_jurisdiction_spec_pdfs(
+    out_dir: Path | None = None,
+    *,
+    render_pngs: bool = True,
+) -> dict[str, str]:
+    """Renders reference PDFs (and optional eager PNGs) for the Omaha 2024 governing specification corpus."""
     target_dir = (out_dir or settings.artifacts_dir) / "jurisdiction_omaha"
     target_dir.mkdir(parents=True, exist_ok=True)
     paths: dict[str, str] = {}
@@ -134,8 +138,9 @@ def generate_jurisdiction_spec_pdfs(out_dir: Path | None = None) -> dict[str, st
                 color=(0.45, 0.42, 0.38),
             )
 
-            pix = page.get_pixmap(dpi=120)
-            pix.save(str(target_dir / f"{spec_doc['id']}_p{idx}.png"))
+            if render_pngs:
+                pix = page.get_pixmap(dpi=120)
+                pix.save(str(target_dir / f"{spec_doc['id']}_p{idx}.png"))
 
         doc.save(str(pdf_path))
         doc.close()
@@ -150,6 +155,8 @@ def generate_synthetic_project_package(
     variant: str = "compliant",
     overrides: dict[str, Any] | None = None,
     out_dir: Path | None = None,
+    *,
+    render_pngs: bool = True,
 ) -> list[GeneratedDocumentArtifact]:
     """
     Generates a synthetic civil engineering submittal package (PDFs + 144-DPI sheet PNGs + structured layout blocks).
@@ -257,7 +264,8 @@ def generate_synthetic_project_package(
     )
     p1.insert_textbox(pymupdf.Rect(510, 128, 732, 425), qa_text, fontsize=8.5, fontname="cour", color=(0.18, 0.17, 0.15))
     img_p1 = pkg_dir / f"{plan_doc_id}_p1.png"
-    p1.get_pixmap(dpi=144).save(str(img_p1))
+    if render_pngs:
+        p1.get_pixmap(dpi=144).save(str(img_p1))
 
     g001_kv: dict[str, Any] = {
         "governing_spec_edition": governing_edition,
@@ -333,7 +341,8 @@ def generate_synthetic_project_package(
     )
     p2.insert_textbox(pymupdf.Rect(496, 148, 732, 398), joint_text, fontsize=8.6, fontname="cour", color=(0.14, 0.13, 0.12))
     img_p2 = pkg_dir / f"{plan_doc_id}_p2.png"
-    p2.get_pixmap(dpi=144).save(str(img_p2))
+    if render_pngs:
+        p2.get_pixmap(dpi=144).save(str(img_p2))
 
     c201_section_kv: dict[str, Any] = {
         "pcc_slab_thickness_in": pcc_thickness,
@@ -431,7 +440,8 @@ def generate_synthetic_project_package(
     )
     p3.insert_textbox(pymupdf.Rect(494, 146, 730, 410), c301_text_notes, fontsize=8.6, fontname="helv", color=(0.14, 0.13, 0.12))
     img_p3 = pkg_dir / f"{plan_doc_id}_p3.png"
-    p3.get_pixmap(dpi=144).save(str(img_p3))
+    if render_pngs:
+        p3.get_pixmap(dpi=144).save(str(img_p3))
 
     c301_text_kv: dict[str, Any] = {
         "ada_ramp_cross_slope_pct": ramp_cross_slope,
@@ -502,7 +512,8 @@ def generate_synthetic_project_package(
     )
     p4.insert_textbox(pymupdf.Rect(64, 150, 728, 402), storm_table, fontsize=8.5, fontname="cour", color=(0.12, 0.11, 0.10))
     img_p4 = pkg_dir / f"{plan_doc_id}_p4.png"
-    p4.get_pixmap(dpi=144).save(str(img_p4))
+    if render_pngs:
+        p4.get_pixmap(dpi=144).save(str(img_p4))
 
     pdf.save(str(plan_pdf_path))
     pdf.close()
@@ -565,7 +576,8 @@ def generate_synthetic_project_package(
     )
     gp.insert_textbox(pymupdf.Rect(72, 152, 720, 410), geo_body, fontsize=9.2, fontname="helv", color=(0.12, 0.11, 0.10))
     geo_img = pkg_dir / f"{geo_doc_id}_p1.png"
-    gp.get_pixmap(dpi=144).save(str(geo_img))
+    if render_pngs:
+        gp.get_pixmap(dpi=144).save(str(geo_img))
     geo_pdf.save(str(geo_pdf_path))
     geo_pdf.close()
 
@@ -618,7 +630,8 @@ def generate_synthetic_project_package(
         )
         hp.insert_textbox(pymupdf.Rect(72, 154, 720, 404), hyd_body, fontsize=9.2, fontname="helv", color=(0.12, 0.11, 0.10))
         hyd_img = pkg_dir / f"{hyd_doc_id}_p1.png"
-        hp.get_pixmap(dpi=144).save(str(hyd_img))
+        if render_pngs:
+            hp.get_pixmap(dpi=144).save(str(hyd_img))
         hyd_pdf.save(str(hyd_pdf_path))
         hyd_pdf.close()
 

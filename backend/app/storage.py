@@ -8,13 +8,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
-from app.config import settings
+from app.config import ensure_writable_dir, settings
 
 _DB_LOCK = threading.RLock()
 
 
 SCHEMA_SQL = """
-PRAGMA journal_mode = WAL;
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS jurisdictions (
@@ -313,27 +312,58 @@ CREATE TABLE IF NOT EXISTS sg_eval_runs (
 
 
 class Database:
-    def __init__(self, db_path: Path | None = None) -> None:
-        self.db_path = db_path or settings.db_path
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self._init_schema()
+    def __init__(self, db_path: Path | None = None, *, lazy: bool = False) -> None:
+        self._explicit_db_path = db_path
+        self._initialized = False
+        if not lazy:
+            self._ensure_initialized()
+
+    @property
+    def db_path(self) -> Path:
+        return self._explicit_db_path or settings.db_path
+
+    @db_path.setter
+    def db_path(self, value: Path) -> None:
+        self._explicit_db_path = value
+        self._initialized = False
 
     def _connect(self) -> sqlite3.Connection:
-        conn = sqlite3.connect(str(self.db_path), check_same_thread=False)
+        target_parent = ensure_writable_dir(self.db_path.parent, "data")
+        if target_parent != self.db_path.parent:
+            self._explicit_db_path = target_parent / self.db_path.name
+        conn = sqlite3.connect(str(self.db_path), timeout=30.0, check_same_thread=False)
         conn.row_factory = sqlite3.Row
+        sync_mode = "OFF" if settings.is_serverless else "NORMAL"
+        conn.execute(f"PRAGMA synchronous = {sync_mode};")
         return conn
+
+    def _ensure_initialized(self) -> None:
+        if self._initialized and self.db_path.exists():
+            return
+        with _DB_LOCK:
+            if self._initialized and self.db_path.exists():
+                return
+            self._init_schema()
+            self._initialized = True
 
     def _init_schema(self) -> None:
         with _DB_LOCK:
             conn = self._connect()
             try:
+                journal = "DELETE" if settings.is_serverless else "WAL"
+                try:
+                    conn.execute(f"PRAGMA journal_mode = {journal};")
+                except sqlite3.OperationalError:
+                    conn.execute("PRAGMA journal_mode = MEMORY;")
                 conn.executescript(SCHEMA_SQL)
                 conn.commit()
+                self._initialized = True
             finally:
                 conn.close()
 
     @contextmanager
     def session(self) -> Iterator[sqlite3.Connection]:
+        self._ensure_initialized()
         with _DB_LOCK:
             conn = self._connect()
             try:
@@ -369,4 +399,4 @@ def dumps_json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
-db = Database()
+db = Database(lazy=True)

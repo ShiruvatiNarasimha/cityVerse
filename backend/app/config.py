@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from dotenv import load_dotenv
@@ -8,18 +9,70 @@ from dotenv import load_dotenv
 BACKEND_ROOT = Path(__file__).resolve().parent.parent
 WORKSPACE_ROOT = BACKEND_ROOT.parent
 
-# Load .env from backend/ or workspace root if present
+# Load .env from backend/ or workspace root if present (local dev)
 load_dotenv(BACKEND_ROOT / ".env")
 load_dotenv(WORKSPACE_ROOT / ".env")
 
 
-def _resolve_backend_path(raw: str, default_rel: str) -> Path:
-    p = Path(raw.strip()) if raw.strip() else Path(default_rel)
+def detect_serverless_runtime() -> bool:
+    """
+    Detects Vercel / AWS Lambda serverless execution or a read-only code bundle (`/var/task`).
+    Avoids writing probe files into `BACKEND_ROOT` so local `uvicorn --reload` never loops.
+    """
+    if any(
+        os.getenv(k)
+        for k in ("VERCEL", "VERCEL_ENV", "AWS_LAMBDA_FUNCTION_NAME", "AWS_EXECUTION_ENV")
+    ):
+        return True
+    return not os.access(BACKEND_ROOT, os.W_OK)
+
+
+IS_SERVERLESS: bool = detect_serverless_runtime()
+SERVERLESS_WRITABLE_ROOT: Path = Path(tempfile.gettempdir()) / "cityverse"
+
+
+def _resolve_writable_path(raw: str, default_rel: str) -> Path:
+    """
+    Resolves runtime mutable paths (`db_path`, `artifacts_dir`, `results_dir`).
+    On Vercel / Lambda (`/var/task` read-only), relative paths (including values copied
+    from `.env.example` like `./data/evidence_complete.db`) and `/var/task/*` paths are
+    automatically remapped under `/tmp/cityverse/` so `Errno 30 Read-only file system`
+    can never occur.
+    """
+    cleaned = raw.strip()
+    p = Path(cleaned) if cleaned else Path(default_rel)
+
+    if IS_SERVERLESS:
+        tmp_root = Path(tempfile.gettempdir()).resolve()
+        if p.is_absolute():
+            try:
+                resolved = p.resolve()
+                if str(resolved).startswith(str(tmp_root)):
+                    return resolved
+            except OSError:
+                pass
+            return (SERVERLESS_WRITABLE_ROOT / p.name).resolve()
+        # Strip leading `./` cleanly and anchor inside `/tmp/cityverse`
+        rel_clean = str(p).lstrip("./\\") or default_rel
+        return (SERVERLESS_WRITABLE_ROOT / rel_clean).resolve()
+
     return p if p.is_absolute() else (BACKEND_ROOT / p).resolve()
+
+
+def ensure_writable_dir(target: Path, fallback_subpath: str) -> Path:
+    """Creates `target` directory, falling back to `/tmp/cityverse/<fallback_subpath>` on OSError."""
+    try:
+        target.mkdir(parents=True, exist_ok=True)
+        return target
+    except OSError:
+        fallback = (SERVERLESS_WRITABLE_ROOT / fallback_subpath).resolve()
+        fallback.mkdir(parents=True, exist_ok=True)
+        return fallback
 
 
 @dataclass
 class RuntimeSettings:
+    is_serverless: bool = field(default_factory=lambda: IS_SERVERLESS)
     scaledown_api_key: str = field(
         default_factory=lambda: os.getenv("SCALEDOWN_API_KEY", "").strip()
     )
@@ -55,17 +108,30 @@ class RuntimeSettings:
         ).strip()
     )
     db_path: Path = field(
-        default_factory=lambda: _resolve_backend_path(
+        default_factory=lambda: _resolve_writable_path(
             os.getenv("EVIDENCE_DB_PATH", ""),
             "data/evidence_complete.db",
         )
     )
     artifacts_dir: Path = field(
-        default_factory=lambda: _resolve_backend_path(
+        default_factory=lambda: _resolve_writable_path(
             os.getenv("EVIDENCE_ARTIFACTS_DIR", ""),
             "data/artifacts",
         )
     )
+    results_dir: Path = field(
+        default_factory=lambda: _resolve_writable_path(
+            os.getenv("EVIDENCE_RESULTS_DIR", ""),
+            "results",
+        )
+    )
+
+    def ensure_runtime_dirs(self) -> None:
+        db_parent = ensure_writable_dir(self.db_path.parent, "data")
+        if db_parent != self.db_path.parent:
+            self.db_path = db_parent / self.db_path.name
+        self.artifacts_dir = ensure_writable_dir(self.artifacts_dir, "data/artifacts")
+        self.results_dir = ensure_writable_dir(self.results_dir, "results")
 
     @property
     def cors_origins(self) -> list[str]:
@@ -94,6 +160,5 @@ class RuntimeSettings:
         return f"{key[:4]}••••{key[-4:]}"
 
 
+# Zero disk writes at module import time so serverless cold-start INIT never fails
 settings = RuntimeSettings()
-settings.db_path.parent.mkdir(parents=True, exist_ok=True)
-settings.artifacts_dir.mkdir(parents=True, exist_ok=True)

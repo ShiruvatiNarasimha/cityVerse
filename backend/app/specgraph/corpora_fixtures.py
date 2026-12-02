@@ -18,6 +18,8 @@ def _render_edition_pdf_and_pages(
     seal_note: str,
     items: list[dict[str, Any]],
     out_dir: Path,
+    *,
+    render_pngs: bool = False,
 ) -> tuple[str, str, dict[str, str]]:
     """
     Renders a multi-page municipal standard edition PDF, computes its exact SHA-256 hash,
@@ -106,7 +108,8 @@ def _render_edition_pdf_and_pages(
         )
 
         img_file = out_dir / f"{corpus_id}_item_{idx}.png"
-        page.get_pixmap(dpi=126).save(str(img_file))
+        if render_pngs:
+            page.get_pixmap(dpi=126).save(str(img_file))
         img_map[item["section_id"]] = str(img_file)
 
     pdf_bytes = doc.tobytes()
@@ -765,7 +768,29 @@ LINCOLN_2026_ITEMS: list[dict[str, Any]] = [
 ]
 
 
-def ensure_specgraph_seed(target_db: Database | None = None) -> None:
+def ensure_specgraph_corpus_pdf(corpus_id: str) -> Path | None:
+    """Self-healing helper that regenerates a seed corpus PDF in `/tmp` if evicted."""
+    sg_dir = settings.artifacts_dir / "specgraph"
+    pdf_path = sg_dir / f"{corpus_id}.pdf"
+    if pdf_path.exists():
+        return pdf_path
+
+    omaha_seal = "SEALED OFFICIAL COPY HELD AT: CITY OF OMAHA PUBLIC WORKS, 1819 FARNAM ST, SUITE 600, OMAHA, NE 68183."
+    lincoln_seal = "LINCOLN LTU DISCLAIMER: ELECTRONIC DOWNLOADS ARE REPRODUCTIONS; SEALED OFFICIAL DOCUMENTS HELD BY CITY ENGINEER."
+    lookup: dict[str, tuple[str, str, str, list[dict[str, Any]]]] = {
+        "corpus-omaha-2020": ("City of Omaha, Nebraska", "2020", omaha_seal, OMAHA_2020_ITEMS),
+        "corpus-omaha-2024": ("City of Omaha, Nebraska", "2024", omaha_seal, OMAHA_2024_ITEMS),
+        "corpus-lincoln-2020": ("City of Lincoln, Nebraska", "2020", lincoln_seal, LINCOLN_2020_ITEMS),
+        "corpus-lincoln-2026": ("City of Lincoln, Nebraska", "2026", lincoln_seal, LINCOLN_2026_ITEMS),
+    }
+    if corpus_id not in lookup:
+        return None
+    jur_name, ed, seal, items = lookup[corpus_id]
+    _render_edition_pdf_and_pages(corpus_id, jur_name, ed, seal, items, sg_dir, render_pngs=False)
+    return pdf_path if pdf_path.exists() else None
+
+
+def ensure_specgraph_seed(target_db: Database | None = None, *, render_pngs: bool = False) -> None:
     """
     Idempotently seeds Omaha (2020 vs 2024) and Lincoln (2020 vs 2026 + SP-14) corpora,
     first-class StandardPlate entities, SHA-256 provenance PDFs/PNGs, and relational dependency edges.
@@ -811,7 +836,7 @@ def ensure_specgraph_seed(target_db: Database | None = None) -> None:
     req_rows: list[tuple[Any, ...]] = []
     for c_id, jur, jur_name, ed, tier, eff_from, eff_to, url, seal, items in corpora_defs:
         _, sha256_hex, img_map = _render_edition_pdf_and_pages(
-            c_id, jur_name, ed, seal, items, sg_dir
+            c_id, jur_name, ed, seal, items, sg_dir, render_pngs=render_pngs
         )
         with store.session() as conn:
             conn.execute(

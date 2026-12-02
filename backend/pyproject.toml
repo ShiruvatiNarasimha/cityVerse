@@ -1,7 +1,7 @@
 [project]
 name = "cityverse-backend"
 version = "0.1.0"
-description = "EvidenceComplete — Version-aware multimodal municipal compliance review engine"
+description = "EvidenceComplete & SpecGraph CI — Version-aware multimodal municipal compliance review engine"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115.0",
@@ -11,7 +11,7 @@ dependencies = [
     "python-dotenv>=1.0.1",
     "python-multipart>=0.0.12",
     "rank-bm25>=0.2.2",
-    "uvicorn[standard]>=0.32.0",
+    "uvicorn>=0.32.0",
 ]
 
 [dependency-groups]
